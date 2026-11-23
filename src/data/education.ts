@@ -13,8 +13,8 @@ export const education: EducationItem[] = [
     school: { ko: "서울시립대학교", en: "University of Seoul" },
     href: "https://www.uos.ac.kr",
     major: {
-      ko: "자연과학대학 통계학과",
-      en: "Department of Statistics",
+      ko: "통계학과 · 컴퓨터과학부",
+      en: "Statistics · Computer Science",
     },
     start: "2026-03",
   },

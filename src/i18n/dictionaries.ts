@@ -47,7 +47,7 @@ export const dictionaries = {
         ],
         [
           {
-            text: "한국디지털미디어고등학교 웹프로그래밍과를 졸업해 현재 서울시립대학교 자연과학대학 통계학과에 재학 중이고, 통계학을 학습하며 앞으로 만들어갈 프로덕트를 위해 데이터를 읽고 해석하는 관점을 쌓아가고 있습니다. ",
+            text: "한국디지털미디어고등학교 웹프로그래밍과를 졸업해 현재 서울시립대학교 통계학과에 재학하며 컴퓨터과학부를 복수전공하고 있습니다. 통계학으로는 데이터를 읽고 해석하는 관점을, 컴퓨터과학으로는 그동안 프로젝트로 부딪히며 익힌 개발을 이론부터 단단히 다지고 있습니다. ",
           },
           { text: "개발과 통계학이 만나는 지점", bold: true },
           { text: "에서 무엇을 만들 수 있을지 계속 고민하고 있습니다." },
@@ -157,7 +157,7 @@ export const dictionaries = {
         ],
         [
           {
-            text: "I graduated from Korea Digital Media High School, where I majored in Web Programming, and I'm now studying Statistics at the University of Seoul. I'm learning to read and interpret data, a skill I want to bring to the products I build. I keep exploring what can be built at ",
+            text: "I graduated from Korea Digital Media High School, where I majored in Web Programming, and I'm now studying Statistics at the University of Seoul with a double major in Computer Science. Statistics teaches me to read and interpret data, while Computer Science gives a solid theoretical foundation to the development I first learned hands-on through projects. I keep exploring what can be built at ",
           },
           {
             text: "the intersection of development and statistics",
