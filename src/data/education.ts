@@ -24,7 +24,7 @@ export const education: EducationItem[] = [
       en: "Korea Digital Media High School",
     },
     href: "https://dimigo-h.goeas.kr",
-    major: { ko: "웹프로그래밍과", en: "Web Programming major" },
+    major: { ko: "웹프로그래밍과", en: "Web Programming" },
     start: "2023-03",
     end: "2026-01",
   },
