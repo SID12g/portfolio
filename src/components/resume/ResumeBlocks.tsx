@@ -58,7 +58,8 @@ export function ResumeSectionTitle({ children }: { children: ReactNode }) {
   return (
     <h2 className="flex items-center gap-[16pt] text-[10pt] leading-[normal] font-semibold tracking-normal whitespace-nowrap text-[#666]">
       {children}
-      <span aria-hidden="true" className="h-[1pt] flex-1 bg-[#d3d3d3]" />
+      {/* 1pt(1.333px)처럼 소수 px 두께는 위치에 따라 1px·2px로 반올림되어 선마다 두께가 달라지므로 1px로 고정 */}
+      <span aria-hidden="true" className="h-px flex-1 bg-[#d3d3d3]" />
     </h2>
   );
 }

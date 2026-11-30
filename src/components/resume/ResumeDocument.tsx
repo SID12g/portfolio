@@ -127,7 +127,8 @@ export default function ResumeDocument({
           </div>
 
           <footer className="absolute top-[787pt] left-[48pt] flex w-[499pt] flex-col gap-[6pt]">
-            <span aria-hidden="true" className="h-[1pt] bg-[#d3d3d3]" />
+            {/* 섹션 제목 옆 구분선과 같은 이유로 1px로 고정 (ResumeSectionTitle 참고) */}
+            <span aria-hidden="true" className="h-px bg-[#d3d3d3]" />
             <div className="flex items-center justify-between text-[8pt] leading-none tracking-[-0.08pt] whitespace-nowrap text-[#666]">
               <a
                 href={footerHref}
