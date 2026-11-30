@@ -10,10 +10,6 @@ const INTERACTIVE =
 const TEXT =
   "p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th, blockquote, figcaption, time, code, pre";
 
-// 60fps 기준 한 프레임에 남은 거리의 몇 %를 따라갈지 (주사율과 관계없이 같은 속도가 되도록 보정)
-const FOLLOW = 0.2;
-const FRAME = 1000 / 60;
-
 function caretHeight(el: Element): number {
   const style = getComputedStyle(el);
   const fontSize = parseFloat(style.fontSize) || 16;
@@ -24,41 +20,12 @@ function caretHeight(el: Element): number {
 // 마우스처럼 정밀한 포인터가 있는 환경에서만 기본 커서를 숨기고 커스텀 커서를 표시
 function attach(cursor: HTMLDivElement): () => void {
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const target = { x: 0, y: 0 };
-  const pos = { x: 0, y: 0 };
-  let frame = 0;
-  let lastTime = 0;
   let placed = false;
 
   root.dataset.customCursor = "";
 
-  const render = () => {
-    cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-  };
-
-  const tick = (time: number) => {
-    const dt = lastTime ? Math.min(time - lastTime, 100) : FRAME;
-    lastTime = time;
-    const ease = reducedMotion.matches
-      ? 1
-      : 1 - Math.pow(1 - FOLLOW, dt / FRAME);
-    const dx = target.x - pos.x;
-    const dy = target.y - pos.y;
-
-    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
-      pos.x = target.x;
-      pos.y = target.y;
-      render();
-      frame = 0;
-      lastTime = 0;
-      return;
-    }
-
-    pos.x += dx * ease;
-    pos.y += dy * ease;
-    render();
-    frame = requestAnimationFrame(tick);
+  const moveTo = (x: number, y: number) => {
+    cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   };
 
   const setHidden = (hidden: boolean) => {
@@ -93,19 +60,14 @@ function attach(cursor: HTMLDivElement): () => void {
 
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === "touch") return;
-    target.x = e.clientX;
-    target.y = e.clientY;
 
-    // 처음 움직였을 때는 (0, 0)에서 날아오지 않도록 바로 그 자리에 표시
+    // 보간 없이 실제 포인터 위치에 바로 그려서 기본 마우스와 같은 감도로 움직이게 함
+    moveTo(e.clientX, e.clientY);
+
     if (!placed) {
       placed = true;
-      pos.x = target.x;
-      pos.y = target.y;
-      render();
       setMode(e.target);
     }
-
-    if (!frame) frame = requestAnimationFrame(tick);
   };
 
   const onOver = (e: PointerEvent) => {
@@ -135,7 +97,6 @@ function attach(cursor: HTMLDivElement): () => void {
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);
     root.removeEventListener("mouseleave", onLeave);
-    cancelAnimationFrame(frame);
     delete root.dataset.customCursor;
     setHidden(true);
   };
