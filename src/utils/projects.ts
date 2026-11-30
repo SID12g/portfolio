@@ -50,9 +50,11 @@ interface ProjectMeta {
   source: string;
   stacks: string;
   order: number;
+  // 이력서에 표시할 주요 내용 (없으면 description을 대신 표시)
+  highlights?: string[];
 }
 
-interface Project {
+export interface Project {
   meta: ProjectMeta;
   slug: string;
   content: string;
