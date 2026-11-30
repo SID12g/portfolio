@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { jetBrainsMono, pretendard } from "../fonts";
-import Cursor from "@/components/Cursor";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import { locales, type Locale } from "@/i18n/config";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -76,15 +73,8 @@ export default async function RootLayout({
       <body>
         <Analytics />
         <SpeedInsights />
-        <Cursor />
-        {/* 헤더 위 여백만큼 스크롤하면 헤더가 상단에 붙음 (헤더 자체 여백 16px 포함해 처음 위치는 기존과 같음) */}
-        <div className="flex min-h-screen flex-col pt-6 sm:pt-10">
-          <Header lang={lang} />
-          <div className="mx-auto flex w-full max-w-[648px] flex-1 flex-col gap-[60px] px-6 pt-11 pb-14">
-            <main className="flex-1">{children}</main>
-            <Footer lang={lang} />
-          </div>
-        </div>
+        {/* 헤더·푸터가 있는 일반 페이지는 (site) 레이아웃, 이력서는 resume 페이지에서 각자 구성 */}
+        {children}
       </body>
 
       <Script
