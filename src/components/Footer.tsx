@@ -23,19 +23,22 @@ export default function Footer({ lang }: { lang: Locale }) {
           © {year} sid12g · Sungmin Cho
         </p>
         <div className="flex items-center gap-5">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              title={link.label}
-              className={footerIconLinkClass}
-            >
-              <FooterIcon name={link.icon} />
-            </a>
-          ))}
+          {links.map((link) => {
+            const external = link.href.startsWith("http");
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-label={link.label}
+                title={link.label}
+                className={footerIconLinkClass}
+              >
+                <FooterIcon name={link.icon} />
+              </a>
+            );
+          })}
           <LanguageSwitcher lang={lang} />
         </div>
       </div>
