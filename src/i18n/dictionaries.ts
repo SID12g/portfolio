@@ -143,7 +143,7 @@ export const dictionaries = {
     },
     resume: {
       title: "Sungmin Cho Resume",
-      name: "Sungmin Cho",
+      name: "Sungmin Cho (조성민)",
       role: "Frontend Developer",
       print: "Save PDF",
       home: "Home",
