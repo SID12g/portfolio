@@ -1,8 +1,8 @@
 import "./resume.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { chipClass } from "@/components/Chip";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import PrintButton from "@/components/resume/PrintButton";
 import ResumeDocument, {
   type ResumeBlock,
 } from "@/components/resume/ResumeDocument";
@@ -226,7 +226,15 @@ export default async function Resume({
           </a>
           <div className="flex items-center gap-5">
             <LanguageSwitcher lang={lang} />
-            <PrintButton label={dict.resume.print} />
+            {/* 모바일·인앱 브라우저에서도 저장할 수 있도록 인쇄 대화상자 대신 서버에서 만든 PDF를 엶 */}
+            <a
+              href={localizePath(lang, "/resume/pdf")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${chipClass} bg-invert-bg text-invert-fg transition-colors duration-150 hover:bg-invert-hover`}
+            >
+              {dict.resume.print}
+            </a>
           </div>
         </div>
       </nav>
