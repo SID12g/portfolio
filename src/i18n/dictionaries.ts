@@ -15,6 +15,16 @@ export const dictionaries = {
       certifications: "자격증",
       stack: "스택",
       contributions: "기여",
+      links: "링크",
+      projects: "프로젝트",
+    },
+    resume: {
+      // 인쇄 시 PDF 기본 파일 이름으로도 쓰임
+      title: "조성민 이력서",
+      name: "조성민 (Sungmin Cho)",
+      role: "Frontend Developer",
+      print: "PDF 저장",
+      home: "홈으로",
     },
     education: {
       current: "재학 중",
@@ -128,6 +138,15 @@ export const dictionaries = {
       certifications: "Certifications",
       stack: "Stack",
       contributions: "Contributions",
+      links: "Links",
+      projects: "Projects",
+    },
+    resume: {
+      title: "Sungmin Cho Resume",
+      name: "Sungmin Cho",
+      role: "Frontend Developer",
+      print: "Save PDF",
+      home: "Home",
     },
     education: {
       current: "Present",

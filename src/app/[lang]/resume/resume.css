@@ -1,0 +1,12 @@
+/* 이력서 페이지 하나가 A4 한 장에 그대로 맞도록 여백 없이 인쇄
+   (여백이 없으면 브라우저가 날짜·URL 같은 머리글/바닥글도 넣지 않음) */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html {
+    background: #ffffff;
+  }
+}
