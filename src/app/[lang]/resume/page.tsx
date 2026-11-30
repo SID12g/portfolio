@@ -241,11 +241,10 @@ export default async function Resume({
       <main className="px-4 pt-4 pb-16 print:p-0">
         <ResumeDocument
           blocks={buildBlocks(lang)}
-          footerLabel="Sungmin Cho - sid12g.dev"
+          footerLabel="Sungmin Cho · sid12g.dev"
           footerHref={absoluteUrl(lang, "/")}
         />
       </main>
     </>
   );
 }
-
