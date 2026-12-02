@@ -6,7 +6,7 @@ export default function Profile() {
         <span className="font-medium">(조성민)</span>
       </h1>
       <p className="font-mono text-sm leading-[1.2] font-medium text-secondary">
-        Frontend Developer
+        Product Engineer
       </p>
     </div>
   );
