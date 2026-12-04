@@ -13,6 +13,35 @@ highlights:
   - "UOS Statistics Data Analysis Contest entry on nursing home supply gaps across Seoul's 426 neighborhoods"
   - "Found 12 neighborhoods short of supply at every radius with E2SFCA accessibility and grade-weighted supply"
   - "Computed minimum facility placement with SciPy integer programming; proposed policies from 2034 projections"
+portfolio:
+  role: "Data analysis (team of two)"
+  problem: "Seoul is short of nursing homes, but district totals hide people who use homes in other districts. We studied all 426 neighborhoods to find the worst shortages now and in the future."
+  flow:
+    - title: "Gather data"
+      text: "Collect public data on homes, people, and land prices"
+    - title: "Estimate need"
+      text: "Multiply population by age and care rate"
+    - title: "Measure access"
+      text: "See how well each area can use nearby homes"
+    - title: "Check"
+      text: "Change distances and assumptions, then compare"
+    - title: "Place homes"
+      text: "Find the smallest number that meets the target"
+  work:
+    - "Measured how easily each neighborhood can use nearby homes with a method called E2SFCA"
+    - "Included 757 Gyeonggi and Incheon neighborhoods to measure border areas correctly"
+    - "Adjusted supply to reflect that lower-rated homes are used less"
+    - "Used SciPy to find the smallest number of homes needed to reach the target"
+  result:
+    - "Found 12 neighborhoods in the bottom 10% for supply at every radius (3, 5, 10, and 15 km)"
+    - "Showed that at least 26 homes with 50 beds each are needed to bring these 12 up to the Seoul median"
+    - "Projected that if supply stays at 2024 levels, demand grows 1.67 times by 2034 and Songpa-gu and Gangdong-gu worsen fastest"
+  learned: "Some results changed when our assumptions changed. I learned that a proposal is easier to trust when it shows which conclusions are solid and which depend on conditions."
+  links:
+    - label: "GitHub"
+      href: "https://github.com/SID12g/uos-stat-data"
+    - label: "Slides"
+      href: "https://drive.google.com/file/d/1dfjUExIgiwecD0NLDn5JOZA1POwPc7qV/view?usp=sharing"
 ---
 
 > This project is an entry in the 2026 University of Seoul Department of Statistics Data Analysis Contest, and the presentation slides are available [here](https://drive.google.com/file/d/1dfjUExIgiwecD0NLDn5JOZA1POwPc7qV/view?usp=sharing).

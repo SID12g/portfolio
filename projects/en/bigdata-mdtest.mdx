@@ -13,6 +13,34 @@ highlights:
   - "Planned and built a micro-degree type test for the UOS BigData University booth at the 2026 major fair"
   - "Structured a 30-page PDF guide into course-number-based slot data, reusable each semester by swapping a JSON file"
   - "Verified all 65,536 answer combinations with Vitest golden tests and reported 6 source data mismatches to the program office"
+portfolio:
+  role: "Planning, development (solo)"
+  problem: "A micro-degree (MD) is a certificate for taking a set of courses. The rules were spread across a PDF of more than 30 pages, so students had trouble finding the MD that fits them."
+  flow:
+    - title: "Organize"
+      text: "Turn the PDF into JSON by course number"
+    - title: "Choose"
+      text: "Start from interests or courses taken"
+    - title: "Recommend"
+      text: "Calculate in the browser with no server"
+    - title: "Explain"
+      text: "Show the MD, remaining courses, and how to apply"
+    - title: "Reuse"
+      text: "Swap only the course list next semester"
+  work:
+    - "Built a mobile web test that opens from a QR code and recommends an MD within two minutes"
+    - "Offered two ways to search, by interest or by courses taken, so students with no courses can use it too"
+    - "Turned the PDF into JSON data, so only the course list changes each semester"
+    - "Kept the recommendation logic separate from the screens and covered it with Vitest"
+  result:
+    - "Checked all 65,536 possible answers and confirmed the six results are balanced, at 15.0–18.8% each"
+    - "Found 6 mismatched or undefined points in the source and listed them for the program to confirm"
+  learned: "When a service gives results based on data, checking the source material matters as much as writing the code."
+  links:
+    - label: "Service"
+      href: "https://md.uos-bigdata.world/"
+    - label: "GitHub"
+      href: "https://github.com/SID12g/uos-bigdata-mdtest"
 ---
 
 > This project is the big data micro-degree (MD) type test app used at a booth run by the University of Seoul Big Data Innovation Convergence University Program at the university's 2026 major fair.

@@ -13,6 +13,38 @@ highlights:
   - "Entry in DACON's phishing prevention contest"
   - "Built a browser extension with React and a backend server with NestJS and Prisma"
   - "Detected phishing sites with a GPT model and surfaced the results through the extension"
+portfolio:
+  role: "Extension and backend development (team)"
+  problem: "Phishing sites are hard to tell from real ones, so anyone can be fooled. KISA's Pharming Alert cut pharming crime by more than 80%, which showed me that people need to know the risk before they visit a site."
+  flow:
+    - title: "Collect"
+      text: "The extension sends the site a user opens to the server"
+    - title: "Detect"
+      text: "The server asks a GPT-based model if it is phishing"
+    - title: "Warn"
+      text: "The extension shows the risk level and the reason"
+    - title: "Store"
+      text: "Results are saved in Supabase to improve the model"
+    - title: "Monitor"
+      text: "An admin dashboard shows phishing status and risk stats"
+  work:
+    - "Built a Chrome extension with React and Vite"
+    - "Built a NestJS and Prisma server that connects the extension, the model, and the dashboard"
+    - "Saved each result as a risk level and a reason in Supabase"
+    - "Provided phishing status, risk stats, and detailed analysis to the admin dashboard"
+  result:
+    - "Entered DACON's Phishing & Scam Prevention Service Development Competition"
+    - "Finished the whole service: extension, server, detection model, and admin dashboard"
+  learned: "Stopping phishing depends as much on when people notice the risk as on how well we detect it."
+  links:
+    - label: "Extension"
+      href: "https://github.com/bean-noodles/recon-extension"
+    - label: "Server"
+      href: "https://github.com/bean-noodles/recon-server"
+    - label: "Slides"
+      href: "https://recon-presentation.vercel.app/presentation.pdf"
+    - label: "Video"
+      href: "https://www.youtube.com/watch?v=wcKK8alwllE"
 ---
 
 ### 1. Overview
