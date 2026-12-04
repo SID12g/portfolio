@@ -13,16 +13,21 @@ export default function Footer({ lang }: { lang: Locale }) {
       icon: "linkedin",
     },
     { label: "Resume", href: localizePath(lang, "/resume"), icon: "file" },
+    {
+      label: "Portfolio",
+      href: localizePath(lang, "/portfolio"),
+      icon: "presentation",
+    },
   ];
 
   return (
     <footer className="flex flex-col gap-5">
       <Divider />
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-3 sm:gap-4">
         <p className="text-sm leading-none text-secondary">
           © {year} sid12g · Sungmin Cho
         </p>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3 sm:gap-5">
           {links.map((link) => {
             const external = link.href.startsWith("http");
             return (
