@@ -20,7 +20,7 @@ export default function Intro({ lang }: { lang: Locale }) {
   );
 }
 
-function Segment({ segment }: { segment: IntroSegment }) {
+export function Segment({ segment }: { segment: IntroSegment }) {
   const className = segment.bold ? "font-medium text-primary" : undefined;
 
   if (segment.href) {

@@ -39,6 +39,20 @@ export function getProjectAssets(slug: string): ProjectAsset[] {
     });
 }
 
+// 포트폴리오에서 세 쪽(개요, 문제·구성, 결과)에 걸쳐 크게 소개할 내용
+export interface ProjectPortfolio {
+  role: string;
+  problem: string;
+  // 동작 과정이나 구성 (5개까지)
+  flow: { title: string; text: string }[];
+  work: string[];
+  result: string[];
+  learned: string;
+  links: { label: string; href: string }[];
+  // 있으면 썸네일 대신 나란히 보여줄 이미지 (ratio: 가로 ÷ 세로, 실제 비율과 다르면 잘라서 표시)
+  images?: { src: string; ratio: number }[];
+}
+
 interface ProjectMeta {
   title: string;
   description: string;
@@ -52,6 +66,8 @@ interface ProjectMeta {
   order: number;
   // 이력서에 표시할 주요 내용 (없으면 description을 대신 표시)
   highlights?: string[];
+  // 있으면 포트폴리오의 대표 프로젝트로, 없으면 "그 외 프로젝트" 목록에 표시
+  portfolio?: ProjectPortfolio;
 }
 
 export interface Project {
