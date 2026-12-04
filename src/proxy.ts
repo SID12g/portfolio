@@ -28,5 +28,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|.*\\..*).*)"],
+  // 공유 이미지(opengraph-image)는 확장자 없이 /ko/... 주소로 만들어져,
+  // 거치게 하면 /ko 접두사를 없애는 리다이렉트를 한 번 더 타므로 제외
+  matcher: ["/((?!_next/static|_next/image|.*opengraph-image|.*\\..*).*)"],
 };
