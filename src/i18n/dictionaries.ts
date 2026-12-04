@@ -8,6 +8,12 @@ export interface IntroSegment {
 
 export const dictionaries = {
   ko: {
+    // 검색 결과와 링크 미리보기(Open Graph)에 쓰는 홈 제목·설명
+    home: {
+      title: "sid12g • 조성민",
+      description:
+        "안녕하세요, 프로덕트 엔지니어 조성민입니다. React와 Next.js를 중심으로 사용자의 경험을 설계하고 프로덕트를 만듭니다.",
+    },
     sections: {
       intro: "인트로",
       education: "학력",
@@ -28,9 +34,13 @@ export const dictionaries = {
     // title은 인쇄 시 PDF 기본 파일 이름으로도 쓰임
     resume: {
       title: "조성민 이력서",
+      description:
+        "프로덕트 엔지니어 조성민의 이력서입니다. 학력, 활동, 자격증, 기술 스택, 오픈소스 기여와 프로젝트를 정리했습니다.",
     },
     portfolio: {
       title: "조성민 포트폴리오",
+      description:
+        "프로덕트 엔지니어 조성민의 포트폴리오입니다. 대표 프로젝트의 문제와 구성, 결과를 슬라이드로 소개합니다.",
       greeting: ["안녕하세요", "프로덕트 엔지니어 조성민입니다"],
       closing: [
         "저의 포트폴리오를 검토해주셔서 감사합니다.",
@@ -144,7 +154,8 @@ export const dictionaries = {
       link: "링크",
     },
     projectsPage: {
-      metaDescription: "sid12g의 프로젝트 목록입니다.",
+      metaDescription: (count: number) =>
+        `프로덕트 엔지니어 조성민이 만든 프로젝트 ${count}개를 소개합니다.`,
       title: "프로젝트",
       all: "전체",
       assets: "자료",
@@ -158,6 +169,11 @@ export const dictionaries = {
     },
   },
   en: {
+    home: {
+      title: "sid12g • Sungmin Cho",
+      description:
+        "Hi, I'm Sungmin Cho, a product engineer. I design user experiences and build products, mainly with React and Next.js.",
+    },
     sections: {
       intro: "Intro",
       education: "Education",
@@ -176,9 +192,13 @@ export const dictionaries = {
     },
     resume: {
       title: "Sungmin Cho Resume",
+      description:
+        "Resume of Sungmin Cho, a product engineer: education, activities, certifications, tech stack, open-source contributions, and projects.",
     },
     portfolio: {
       title: "Sungmin Cho Portfolio",
+      description:
+        "Portfolio of Sungmin Cho, a product engineer, presenting the problem, approach, and results of featured projects as slides.",
       greeting: ["Hello, I'm Sungmin Cho,", "a product engineer"],
       closing: [
         "Thank you for reviewing my portfolio.",
@@ -292,7 +312,8 @@ export const dictionaries = {
       link: "Link",
     },
     projectsPage: {
-      metaDescription: "A list of sid12g's projects.",
+      metaDescription: (count: number) =>
+        `${count} projects built by Sungmin Cho, a product engineer.`,
       title: "Projects",
       all: "All",
       assets: "Assets",

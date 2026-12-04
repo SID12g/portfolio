@@ -5,6 +5,7 @@ import ProjectList, {
 import { getProjects } from "@/utils/projects";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/utils/metadata";
 
 export async function generateMetadata({
   params,
@@ -13,10 +14,12 @@ export async function generateMetadata({
 }) {
   const lang = (await params).lang as Locale;
 
-  return {
+  return pageMetadata(lang, "/projects", {
     title: "Projects • sid12g",
-    description: getDictionary(lang).projectsPage.metaDescription,
-  };
+    description: getDictionary(lang).projectsPage.metaDescription(
+      getProjects(lang).length,
+    ),
+  });
 }
 
 export default async function ProjectsPage({

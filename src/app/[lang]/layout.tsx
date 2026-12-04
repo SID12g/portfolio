@@ -2,20 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { jetBrainsMono, pretendard } from "../fonts";
 import { locales, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { siteUrl } from "@/data/links";
+import { siteName } from "@/utils/metadata";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-const metaByLang: Record<Locale, { title: string; description: string }> = {
-  ko: {
-    title: "sid12g • 조성민",
-    description: "안녕하세요, 개발자 조성민입니다.",
-  },
-  en: {
-    title: "sid12g • Sungmin Cho",
-    description: "Hi, I'm Sungmin Cho, a developer.",
-  },
-};
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -29,21 +21,23 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const lang = (await params).lang as Locale;
-  const { title, description } = metaByLang[lang];
+  const { title, description } = getDictionary(lang).home;
 
+  // 페이지별 주소·Open Graph는 각 페이지에서 pageMetadata로 지정
+  // (주소(canonical)를 여기 두면 따로 지정하지 않은 하위 페이지가 모두 홈을 가리키게 됨)
   return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
+    applicationName: siteName,
+    authors: [{ name: "Sungmin Cho", url: siteUrl }],
+    creator: "Sungmin Cho",
     openGraph: {
+      type: "website",
+      siteName,
       title,
       description,
       locale: lang === "ko" ? "ko_KR" : "en_US",
-      type: "website",
-      images: [
-        {
-          url: "https://sid12g.dev/images/og-image.png",
-        },
-      ],
     },
   };
 }

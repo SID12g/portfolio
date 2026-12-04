@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import remarkGfm from "remark-gfm";
 import { locales, localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/utils/metadata";
 
 export async function generateStaticParams() {
   return locales.flatMap((lang) =>
@@ -27,10 +28,10 @@ export async function generateMetadata({
   const lang = rawLang as Locale;
   const project = getProjects(lang).find((p) => p.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata(lang, `/projects/${slug}`, {
     title: `${project.meta.title} • sid12g`,
     description: project.meta.description,
-  };
+  });
 }
 
 export default async function ProjectPage({

@@ -24,6 +24,7 @@ import { stacks } from "@/data/stacks";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDate, formatPeriod } from "@/utils/date";
+import { pageMetadata } from "@/utils/metadata";
 import { getProjects } from "@/utils/projects";
 
 // Figma 디자인 기준 간격(pt)
@@ -37,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const lang = (await params).lang as Locale;
-  return { title: getDictionary(lang).resume.title };
+  return pageMetadata(lang, "/resume", getDictionary(lang).resume);
 }
 
 function section(

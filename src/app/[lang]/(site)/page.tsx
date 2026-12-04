@@ -6,6 +6,17 @@ import Intro from "@/components/section/Intro";
 import Profile from "@/components/section/Profile";
 import Stacks from "@/components/section/Stacks";
 import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/utils/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const lang = (await params).lang as Locale;
+  return pageMetadata(lang, "/", getDictionary(lang).home);
+}
 
 export default async function Home({
   params,

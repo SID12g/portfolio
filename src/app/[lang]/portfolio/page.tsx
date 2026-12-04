@@ -19,6 +19,7 @@ import {
 } from "@/components/portfolio/slides";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/utils/metadata";
 import { getProjects } from "@/utils/projects";
 
 const OTHERS_PER_SLIDE = 3;
@@ -40,7 +41,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const lang = (await params).lang as Locale;
-  return { title: getDictionary(lang).portfolio.title };
+  return pageMetadata(lang, "/portfolio", getDictionary(lang).portfolio);
 }
 
 function buildSlides(lang: Locale): SlideItem[] {
