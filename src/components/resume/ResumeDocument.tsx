@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { applyResumeZoom } from "@/components/resume/zoom";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export interface ResumeBlock {
   key: string;
@@ -97,15 +96,8 @@ export default function ResumeDocument({
     };
   }, [blocks]);
 
-  // 첫 배율은 page.tsx의 인라인 스크립트에서 정하고, 이후 창 크기가 바뀌면 다시 계산
-  useEffect(() => {
-    applyResumeZoom();
-    window.addEventListener("resize", applyResumeZoom);
-    return () => window.removeEventListener("resize", applyResumeZoom);
-  }, []);
-
   return (
-    <div className="flex flex-col items-center gap-6 [zoom:var(--resume-zoom,1)] print:block print:[zoom:1]">
+    <div className="flex flex-col items-center gap-6 [zoom:var(--document-zoom,1)] print:block print:[zoom:1]">
       {pages.map((indices, pageIndex) => (
         <article
           key={pageIndex}

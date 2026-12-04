@@ -65,15 +65,17 @@ export default async function RootLayout({
   const lang = (await params).lang as Locale;
 
   return (
+    // 이력서·포트폴리오의 인라인 스크립트가 하이드레이션 전에 배율(--document-zoom)을 넣으므로 style 차이는 무시
     <html
       lang={lang}
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${pretendard.variable} ${jetBrainsMono.variable} antialiased`}
     >
       <body>
         <Analytics />
         <SpeedInsights />
-        {/* 헤더·푸터가 있는 일반 페이지는 (site) 레이아웃, 이력서는 resume 페이지에서 각자 구성 */}
+        {/* 헤더·푸터가 있는 일반 페이지는 (site) 레이아웃, 이력서·포트폴리오는 각 페이지에서 구성 */}
         {children}
       </body>
 

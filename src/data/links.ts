@@ -1,5 +1,11 @@
-// PDF로 저장해도 링크가 동작하도록 이력서의 링크는 모두 절대 경로로 만듭니다.
+import { localizePath, type Locale } from "@/i18n/config";
+
+// PDF로 저장해도 링크가 동작하도록 이력서·포트폴리오의 링크는 모두 절대 경로로 만듭니다.
 export const siteUrl = "https://sid12g.dev";
+
+export function absoluteUrl(lang: Locale, path: string): string {
+  return `${siteUrl}${localizePath(lang, path)}`;
+}
 
 export interface ProfileLink {
   label: string;

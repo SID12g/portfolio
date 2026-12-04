@@ -1,8 +1,9 @@
 import "./resume.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { chipClass } from "@/components/Chip";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import DocumentToolbar from "@/components/document/DocumentToolbar";
+import DocumentZoom from "@/components/document/DocumentZoom";
+import { A4_WIDTH, documentZoomScript } from "@/components/document/zoom";
 import ResumeDocument, {
   type ResumeBlock,
 } from "@/components/resume/ResumeDocument";
@@ -14,14 +15,13 @@ import {
   ResumeStackRow,
   estimate,
 } from "@/components/resume/ResumeBlocks";
-import { resumeZoomScript } from "@/components/resume/zoom";
 import { activities } from "@/data/activities";
 import { certifications } from "@/data/certifications";
 import { contributions } from "@/data/contributions";
 import { education } from "@/data/education";
-import { profileLinks, siteUrl } from "@/data/links";
+import { absoluteUrl, profileLinks, siteUrl } from "@/data/links";
 import { stacks } from "@/data/stacks";
-import { localizePath, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDate, formatPeriod } from "@/utils/date";
 import { getProjects } from "@/utils/projects";
@@ -63,18 +63,13 @@ function section(
   ];
 }
 
-// PDF에서도 링크가 동작하도록 사이트 내부 링크도 절대 경로로 만듦
-function absoluteUrl(lang: Locale, path: string): string {
-  return `${siteUrl}${localizePath(lang, path)}`;
-}
-
 function buildBlocks(lang: Locale): ResumeBlock[] {
   const dict = getDictionary(lang);
 
   return [
     {
       key: "header",
-      node: <ResumeHeader name={dict.resume.name} role={dict.resume.role} />,
+      node: <ResumeHeader name={dict.document.name} role={dict.document.role} />,
       gap: 0,
       estimate: estimate.header,
     },
@@ -210,34 +205,12 @@ export default async function Resume({
   params: Promise<{ lang: string }>;
 }) {
   const lang = (await params).lang as Locale;
-  const dict = getDictionary(lang);
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: resumeZoomScript }} />
-      <nav className="sticky top-0 z-10 bg-background/85 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex max-w-[calc(793.7px+32px)] items-center justify-between gap-4 px-4 py-3">
-          {/* 전체 새로고침으로 이동해 이력서 전용 인쇄 설정(@page)이 다른 페이지에 남지 않도록 함 */}
-          <a
-            href={localizePath(lang, "/")}
-            className="font-mono text-sm leading-[1.2] font-medium text-secondary transition-colors duration-150 hover:text-primary"
-          >
-            ← {dict.resume.home}
-          </a>
-          <div className="flex items-center gap-5">
-            <LanguageSwitcher lang={lang} />
-            {/* 모바일·인앱 브라우저에서도 저장할 수 있도록 인쇄 대화상자 대신 서버에서 만든 PDF를 엶 */}
-            <a
-              href={localizePath(lang, "/resume/pdf")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${chipClass} bg-invert-bg text-invert-fg transition-colors duration-150 hover:bg-invert-hover`}
-            >
-              {dict.resume.print}
-            </a>
-          </div>
-        </div>
-      </nav>
+      <script dangerouslySetInnerHTML={{ __html: documentZoomScript(A4_WIDTH) }} />
+      <DocumentZoom width={A4_WIDTH} />
+      <DocumentToolbar lang={lang} pdfPath="/resume/pdf" width={A4_WIDTH} />
       <main className="px-4 pt-4 pb-16 print:p-0">
         <ResumeDocument
           blocks={buildBlocks(lang)}
