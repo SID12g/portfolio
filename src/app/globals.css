@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-/* 포트폴리오를 슬라이드로 보여주는 조건: 넓은 화면, 그리고 인쇄할 때
-   (인쇄 중에는 화면 폭 조건이 실제 종이 크기와 다르게 판정되어 print를 따로 지정) */
-@custom-variant slide {
-  @media (width >= 64rem), print {
-    @slot;
-  }
-}
-
 /* .theme-light: 종이처럼 다크 모드에서도 밝게 보여줄 영역 (포트폴리오 슬라이드) */
 :root,
 .theme-light {

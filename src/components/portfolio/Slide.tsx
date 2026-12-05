@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// 넓은 화면과 PDF에서는 1280×720 슬라이드, 좁은 화면에서는 세로로 이어지는 글로 보여줌
+// 1280×720 슬라이드 한 장 (좁은 화면에서는 이력서처럼 비율을 유지한 채 문서 전체를 축소함)
 // 위쪽 머리글 없이 아래쪽에만 문서 이름·현재 위치와 쪽 번호를 두고, 그 위 선의 진한 부분으로 진행 정도를 보여줌
 export default function Slide({
   id,
@@ -25,15 +25,15 @@ export default function Slide({
   return (
     <article
       id={id}
-      className="flex w-full flex-col rounded-xl bg-background px-5 py-8 text-primary shadow-[0_0_0_1px_var(--color-line)] [print-color-adjust:exact] slide:h-[720px] slide:w-[1280px] slide:shrink-0 slide:overflow-hidden slide:px-[72px] slide:py-0 print:break-after-page print:rounded-none print:shadow-none print:last:break-after-auto"
+      className="flex h-[720px] w-[1280px] shrink-0 flex-col overflow-hidden rounded-xl bg-background px-[72px] text-primary shadow-[0_0_0_1px_var(--color-line)] [print-color-adjust:exact] print:break-after-page print:rounded-none print:shadow-none print:last:break-after-auto"
     >
       <div
-        className={`flex min-h-0 flex-1 flex-col slide:pt-14 ${bare ? "slide:pb-14" : "slide:pb-7"}`}
+        className={`flex min-h-0 flex-1 flex-col pt-14 ${bare ? "pb-14" : "pb-7"}`}
       >
         {children}
       </div>
       {!bare && (
-        <footer className="hidden h-16 shrink-0 flex-col slide:flex">
+        <footer className="flex h-16 shrink-0 flex-col">
           <div aria-hidden="true" className="relative h-px bg-line">
             <span
               className="absolute top-[-0.5px] left-0 h-[2px] bg-primary"
@@ -61,7 +61,6 @@ export default function Slide({
 }
 
 // 왼쪽에 정보, 오른쪽에 내용을 두는 기본 배치
-// 좁은 화면에서는 aside를 풀어(contents) 안의 항목을 내용 뒤로 보낼 수 있게 함 (order-1)
 export function SplitLayout({
   aside,
   className = "flex-1",
@@ -72,10 +71,8 @@ export function SplitLayout({
   children: ReactNode;
 }) {
   return (
-    <div
-      className={`flex min-h-0 flex-col gap-10 slide:flex-row slide:gap-12 ${className}`}
-    >
-      <aside className="contents slide:flex slide:w-[304px] slide:shrink-0 slide:flex-col slide:gap-6">
+    <div className={`flex min-h-0 gap-12 ${className}`}>
+      <aside className="flex w-[304px] shrink-0 flex-col gap-6">
         {aside}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>

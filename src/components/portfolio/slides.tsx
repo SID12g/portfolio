@@ -23,7 +23,7 @@ import type { Project, ProjectPortfolio } from "@/utils/projects";
 
 const imageClass = "bg-surface object-cover";
 const titleClass =
-  "text-[24px] leading-[1.3] font-semibold tracking-[-0.02em] text-primary slide:text-[28px]";
+  "text-[28px] leading-[1.3] font-semibold tracking-[-0.02em] text-primary";
 // 흰 바탕 로고도 종이 배경과 구분되도록 테두리를 안쪽에 그림
 const logoClass = "shrink-0 object-cover shadow-[0_0_0_1px_var(--color-line)]";
 
@@ -76,12 +76,12 @@ export function CoverSlide({ lang }: { lang: Locale }) {
   const labels = getDictionary(lang).portfolio;
 
   return (
-    <div className="flex flex-1 flex-col gap-14 slide:gap-0">
+    <div className="flex flex-1 flex-col">
       <p className="flex items-baseline justify-between gap-6 text-[13px] leading-none font-medium text-secondary">
         {labels.title}
         <span className="tabular-nums">{new Date().getFullYear()}</span>
       </p>
-      <h1 className="text-[32px] leading-[1.35] font-semibold tracking-[-0.03em] break-keep slide:mt-auto slide:text-[64px] slide:leading-[1.28] slide:tracking-[-0.035em]">
+      <h1 className="mt-auto text-[64px] leading-[1.28] font-semibold tracking-[-0.035em] break-keep">
         {labels.greeting.map((line) => (
           <span key={line} className="block">
             {line}
@@ -116,14 +116,14 @@ export function ProfileSlide({ lang }: { lang: Locale }) {
               </p>
             </div>
           </div>
-          <div className="order-1 slide:mt-auto">
+          <div className="mt-auto">
             <InfoSection lang={lang} />
           </div>
         </>
       }
     >
       <Section title={dict.sections.intro}>
-        <div className="flex flex-col gap-[14px] text-[15px] leading-[1.7] break-keep text-secondary slide:gap-4 slide:text-[16px] slide:leading-[1.75]">
+        <div className="flex flex-col gap-4 text-[16px] leading-[1.75] break-keep text-secondary">
           {dict.intro.paragraphs.map((segments, i) => (
             <p key={i}>
               {segments.map((segment, j) => (
@@ -139,14 +139,14 @@ export function ProfileSlide({ lang }: { lang: Locale }) {
 
 export function BackgroundSlide({ lang }: { lang: Locale }) {
   return (
-    <div className="grid flex-1 content-start gap-x-16 gap-y-10 slide:grid-cols-2">
-      <div className="flex min-w-0 flex-col gap-10 slide:gap-7">
+    <div className="grid flex-1 grid-cols-2 content-start gap-x-16">
+      <div className="flex min-w-0 flex-col gap-7">
         <Education lang={lang} />
         <Activities lang={lang} />
         <Certifications lang={lang} />
       </div>
-      <div className="flex min-w-0 flex-col gap-10 slide:gap-7">
-        <Stacks lang={lang} />
+      <div className="flex min-w-0 flex-col gap-7">
+        <Stacks lang={lang} row />
         <Contributions lang={lang} />
       </div>
     </div>
@@ -185,7 +185,7 @@ function ContentsTile({
         <p className="flex items-baseline gap-2.5 text-sm leading-[1.4] font-semibold break-keep">
           <span className={`${indexClass} shrink-0`}>{formatIndex(index)}</span>
           <span className="min-w-0 flex-1">{title}</span>
-          <span className="hidden shrink-0 text-[13px] font-medium text-tertiary tabular-nums slide:inline">
+          <span className="shrink-0 text-[13px] font-medium text-tertiary tabular-nums">
             {page}
           </span>
         </p>
@@ -204,9 +204,9 @@ export function ContentsSlide({
   other?: { title: string; anchor: string; page: number; projects: Project[] };
 }) {
   return (
-    <div className="flex flex-1 flex-col gap-8 slide:gap-11">
+    <div className="flex flex-1 flex-col gap-11">
       <h2 className={titleClass}>{title}</h2>
-      <ul className="grid gap-x-6 gap-y-7 sm:grid-cols-2 slide:grid-cols-4 slide:gap-y-11">
+      <ul className="grid grid-cols-4 gap-x-6 gap-y-11">
         {items.map(({ anchor, page, project: { meta } }, i) => (
           <ContentsTile
             key={anchor}
@@ -287,7 +287,7 @@ export function ProjectOverviewSlide({
           className={`${logoClass} size-14 rounded-[22%]`}
         />
         <div className="flex min-w-0 flex-col gap-1.5 break-keep">
-          <h2 className="text-[26px] leading-[1.2] font-semibold tracking-[-0.025em] slide:text-[32px]">
+          <h2 className="text-[32px] leading-[1.2] font-semibold tracking-[-0.025em]">
             {meta.title}
           </h2>
           <p className="text-[15px] leading-[1.4] text-secondary">
@@ -299,49 +299,47 @@ export function ProjectOverviewSlide({
       <SplitLayout
         className=""
         aside={
-          <div className="order-1">
-            <DetailList
-              stacked
-              items={[
-                { label: labels.role, value: portfolio.role },
-                { label: dict.team, value: meta.team, half: true },
-                { label: dict.year, value: meta.date, half: true },
-                {
-                  label: dict.link,
-                  value: (
-                    <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-                      {links.map(({ label, href }) => (
-                        <li key={label}>
-                          <DetailLink href={href}>{label}</DetailLink>
-                        </li>
-                      ))}
-                    </ul>
-                  ),
-                },
-                {
-                  label: dict.stack,
-                  value: (
-                    <ul className="flex flex-wrap gap-1.5">
-                      {splitStacks(meta.stacks).map((stack) => (
-                        <li key={stack} className="flex">
-                          <Chip>{stack}</Chip>
-                        </li>
-                      ))}
-                    </ul>
-                  ),
-                },
-              ]}
-            />
-          </div>
+          <DetailList
+            stacked
+            items={[
+              { label: labels.role, value: portfolio.role },
+              { label: dict.team, value: meta.team, half: true },
+              { label: dict.year, value: meta.date, half: true },
+              {
+                label: dict.link,
+                value: (
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+                    {links.map(({ label, href }) => (
+                      <li key={label}>
+                        <DetailLink href={href}>{label}</DetailLink>
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+              {
+                label: dict.stack,
+                value: (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {splitStacks(meta.stacks).map((stack) => (
+                      <li key={stack} className="flex">
+                        <Chip>{stack}</Chip>
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+            ]}
+          />
         }
       >
-        <div className="flex flex-wrap gap-3 slide:flex-nowrap">
+        <div className="flex gap-3">
           {portfolio.images ? (
             portfolio.images.map(({ src, ratio }) => (
               // 실제 비율대로 너비를 나눠 가져 높이가 모두 같아짐
               <div
                 key={src}
-                className="min-w-[40%] slide:min-w-0"
+                className="min-w-0"
                 style={{ flex: `${ratio} 1 0` }}
               >
                 <Image
@@ -380,7 +378,7 @@ function Flow({ steps }: { steps: ProjectPortfolio["flow"] }) {
       {steps.map((step, i) => (
         <li
           key={step.title}
-          className="relative flex flex-col gap-1.5 pb-6 pl-7 last:pb-0 slide:pb-7"
+          className="relative flex flex-col gap-1.5 pb-7 pl-7 last:pb-0"
         >
           {i < steps.length - 1 && (
             <span
@@ -396,7 +394,7 @@ function Flow({ steps }: { steps: ProjectPortfolio["flow"] }) {
             <span className={indexClass}>{formatIndex(i + 1)}</span>
             {step.title}
           </p>
-          <p className="text-[14px] leading-[1.55] text-pretty break-keep text-secondary slide:text-[15px]">
+          <p className="text-[15px] leading-[1.55] text-pretty break-keep text-secondary">
             {step.text}
           </p>
         </li>
@@ -435,7 +433,7 @@ function StoryList({
 
 // 문제·결과처럼 먼저 읽혀야 하는 내용은 왼쪽에 크고 진하게
 const leadClass =
-  "text-[17px] leading-[1.65] font-medium tracking-[-0.015em] text-primary slide:text-[18px]";
+  "text-[18px] leading-[1.65] font-medium tracking-[-0.015em] text-primary";
 
 // 프로젝트 둘째·셋째 쪽의 머리글: 작은 로고와 이름
 function ProjectLabel({ meta }: { meta: Project["meta"] }) {
@@ -510,7 +508,7 @@ export function ProjectResultSlide({
           </Section>
         }
       >
-        <div className="flex flex-col gap-10 slide:gap-12">
+        <div className="flex flex-col gap-12">
           <Section title={labels.work}>
             <StoryList items={portfolio.work} />
           </Section>
@@ -540,7 +538,7 @@ export function OtherProjectsSlide({
         {projects.map(({ slug, meta }) => (
           <li
             key={slug}
-            className="grid gap-4 py-7 first:pt-0 last:pb-0 slide:grid-cols-[200px_272px_1fr] slide:gap-8 slide:py-6"
+            className="grid grid-cols-[200px_272px_1fr] gap-8 py-6 first:pt-0 last:pb-0"
           >
             <Image
               src={meta.image}
@@ -568,7 +566,7 @@ export function OtherProjectsSlide({
               <p className="text-[13.5px] leading-[1.5] text-secondary">
                 {meta.description}
               </p>
-              <ul className="mt-2 flex flex-wrap gap-1.5 slide:mt-auto">
+              <ul className="mt-auto flex flex-wrap gap-1.5">
                 {splitStacks(meta.stacks).map((stack) => (
                   <li
                     key={stack}
@@ -592,8 +590,8 @@ export function OtherProjectsSlide({
 
 export function ClosingSlide({ lang }: { lang: Locale }) {
   return (
-    <div className="flex flex-1 flex-col gap-16 slide:gap-0">
-      <p className="text-[24px] leading-[1.45] font-semibold tracking-[-0.025em] break-keep slide:my-auto slide:pb-8 slide:text-[44px] slide:leading-[1.35] slide:tracking-[-0.03em]">
+    <div className="flex flex-1 flex-col">
+      <p className="my-auto pb-8 text-[44px] leading-[1.35] font-semibold tracking-[-0.03em] break-keep">
         {getDictionary(lang).portfolio.closing.map((line) => (
           <span key={line} className="block">
             {line}
@@ -602,7 +600,7 @@ export function ClosingSlide({ lang }: { lang: Locale }) {
       </p>
       <InfoSection
         lang={lang}
-        className="grid gap-3.5 slide:grid-flow-col slide:grid-cols-3 slide:grid-rows-2 slide:gap-x-12"
+        className="grid grid-flow-col grid-cols-3 grid-rows-2 gap-x-12 gap-y-3.5"
       />
     </div>
   );

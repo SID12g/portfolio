@@ -188,7 +188,7 @@ export default async function Portfolio({
         width={SLIDE_WIDTH}
       />
       <main className="px-4 pt-4 pb-16 print:p-0">
-        <div className="theme-light flex flex-col items-center gap-6 slide:[zoom:var(--document-zoom,1)] print:block print:[zoom:1]">
+        <div className="theme-light flex flex-col items-center gap-6 [zoom:var(--document-zoom,1)] print:block print:[zoom:1]">
           {slides.map(({ key, anchor, section, bare, node }, i) => (
             <Slide
               key={key}
