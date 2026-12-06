@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import DocumentPage from "@/components/document/DocumentPage";
 
 export interface ResumeBlock {
   key: string;
@@ -78,7 +79,7 @@ export default function ResumeDocument({
       const page = pageRef.current;
       if (!active || !page) return;
 
-      // 화면에 맞춰 축소(zoom)되어 있어도 같은 비율로 줄어들므로 페이지 높이를 기준으로 pt 환산
+      // 화면에 맞춰 축소되어 있어도 같은 비율로 줄어들므로 페이지 높이를 기준으로 pt 환산
       const ptPerPx = PAGE_HEIGHT_PT / page.getBoundingClientRect().height;
       const heights = blocks.map(
         (_, i) =>
@@ -97,45 +98,46 @@ export default function ResumeDocument({
   }, [blocks]);
 
   return (
-    <div className="flex flex-col items-center gap-6 [zoom:var(--document-zoom,1)] print:block print:[zoom:1]">
+    <div className="flex flex-col items-center gap-[calc(24px*var(--document-zoom,1))] print:block">
       {pages.map((indices, pageIndex) => (
-        <article
-          key={pageIndex}
-          ref={pageIndex === 0 ? pageRef : undefined}
-          className="relative h-[297mm] w-[210mm] shrink-0 overflow-hidden bg-white text-black shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_8px_24px_rgb(0_0_0/0.06)] [print-color-adjust:exact] print:break-after-page print:shadow-none print:last:break-after-auto"
-        >
-          <div className="absolute top-[48pt] left-[48pt] flex w-[499pt] flex-col">
-            {indices.map((i, position) => (
-              <div
-                key={blocks[i].key}
-                ref={(el) => {
-                  blockRefs.current[i] = el;
-                }}
-                style={{ marginTop: position === 0 ? 0 : `${blocks[i].gap}pt` }}
-              >
-                {blocks[i].node}
-              </div>
-            ))}
-          </div>
-
-          <footer className="absolute top-[787pt] left-[48pt] flex w-[499pt] flex-col gap-[6pt]">
-            {/* 섹션 제목 옆 구분선과 같은 이유로 1px로 고정 (ResumeSectionTitle 참고) */}
-            <span aria-hidden="true" className="h-px bg-[#d3d3d3]" />
-            <div className="flex items-center justify-between text-[8pt] leading-none tracking-[-0.08pt] whitespace-nowrap text-[#666]">
-              <a
-                href={footerHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium underline-offset-2 hover:underline"
-              >
-                {footerLabel}
-              </a>
-              <p className="font-semibold">
-                {pageIndex + 1}/{pages.length}
-              </p>
+        <DocumentPage key={pageIndex} width="210mm" height="297mm">
+          <article
+            ref={pageIndex === 0 ? pageRef : undefined}
+            className="relative h-[297mm] w-[210mm] overflow-hidden bg-white text-black shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_8px_24px_rgb(0_0_0/0.06)] [print-color-adjust:exact] print:shadow-none"
+          >
+            <div className="absolute top-[48pt] left-[48pt] flex w-[499pt] flex-col">
+              {indices.map((i, position) => (
+                <div
+                  key={blocks[i].key}
+                  ref={(el) => {
+                    blockRefs.current[i] = el;
+                  }}
+                  style={{ marginTop: position === 0 ? 0 : `${blocks[i].gap}pt` }}
+                >
+                  {blocks[i].node}
+                </div>
+              ))}
             </div>
-          </footer>
-        </article>
+
+            <footer className="absolute top-[787pt] left-[48pt] flex w-[499pt] flex-col gap-[6pt]">
+              {/* 섹션 제목 옆 구분선과 같은 이유로 1px로 고정 (ResumeSectionTitle 참고) */}
+              <span aria-hidden="true" className="h-px bg-[#d3d3d3]" />
+              <div className="flex items-center justify-between text-[8pt] leading-none tracking-[-0.08pt] whitespace-nowrap text-[#666]">
+                <a
+                  href={footerHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline-offset-2 hover:underline"
+                >
+                  {footerLabel}
+                </a>
+                <p className="font-semibold">
+                  {pageIndex + 1}/{pages.length}
+                </p>
+              </div>
+            </footer>
+          </article>
+        </DocumentPage>
       ))}
     </div>
   );

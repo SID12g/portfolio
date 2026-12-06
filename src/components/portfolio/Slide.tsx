@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import DocumentPage from "@/components/document/DocumentPage";
 
 // 1280×720 슬라이드 한 장 (좁은 화면에서는 이력서처럼 비율을 유지한 채 문서 전체를 축소함)
 // 위쪽 머리글 없이 아래쪽에만 문서 이름·현재 위치와 쪽 번호를 두고, 그 위 선의 진한 부분으로 진행 정도를 보여줌
@@ -23,40 +24,42 @@ export default function Slide({
   children: ReactNode;
 }) {
   return (
-    <article
-      id={id}
-      className="flex h-[720px] w-[1280px] shrink-0 flex-col overflow-hidden rounded-xl bg-background px-[72px] text-primary shadow-[0_0_0_1px_var(--color-line)] [print-color-adjust:exact] print:break-after-page print:rounded-none print:shadow-none print:last:break-after-auto"
-    >
-      <div
-        className={`flex min-h-0 flex-1 flex-col pt-14 ${bare ? "pb-14" : "pb-7"}`}
+    <DocumentPage width="1280px" height="720px">
+      <article
+        id={id}
+        className="flex h-[720px] w-[1280px] flex-col overflow-hidden rounded-xl bg-background px-[72px] text-primary shadow-[0_0_0_1px_var(--color-line)] [print-color-adjust:exact] print:rounded-none print:shadow-none"
       >
-        {children}
-      </div>
-      {!bare && (
-        <footer className="flex h-16 shrink-0 flex-col">
-          <div aria-hidden="true" className="relative h-px bg-line">
-            <span
-              className="absolute top-[-0.5px] left-0 h-[2px] bg-primary"
-              style={{ width: `${(page / total) * 100}%` }}
-            />
-          </div>
-          <div className="flex flex-1 items-center justify-between pb-1 text-[13px] leading-none text-secondary">
-            <p className="flex items-center gap-2.5">
-              {label}
-              {section && (
-                <>
-                  <span aria-hidden="true" className="h-2.5 w-px bg-tertiary/60" />
-                  <span className="font-medium text-primary">{section}</span>
-                </>
-              )}
-            </p>
-            <p className="tabular-nums">
-              <span className="font-medium text-primary">{page}</span> / {total}
-            </p>
-          </div>
-        </footer>
-      )}
-    </article>
+        <div
+          className={`flex min-h-0 flex-1 flex-col pt-14 ${bare ? "pb-14" : "pb-7"}`}
+        >
+          {children}
+        </div>
+        {!bare && (
+          <footer className="flex h-16 shrink-0 flex-col">
+            <div aria-hidden="true" className="relative h-px bg-line">
+              <span
+                className="absolute top-[-0.5px] left-0 h-[2px] bg-primary"
+                style={{ width: `${(page / total) * 100}%` }}
+              />
+            </div>
+            <div className="flex flex-1 items-center justify-between pb-1 text-[13px] leading-none text-secondary">
+              <p className="flex items-center gap-2.5">
+                {label}
+                {section && (
+                  <>
+                    <span aria-hidden="true" className="h-2.5 w-px bg-tertiary/60" />
+                    <span className="font-medium text-primary">{section}</span>
+                  </>
+                )}
+              </p>
+              <p className="tabular-nums">
+                <span className="font-medium text-primary">{page}</span> / {total}
+              </p>
+            </div>
+          </footer>
+        )}
+      </article>
+    </DocumentPage>
   );
 }
 

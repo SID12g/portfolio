@@ -1,5 +1,5 @@
-// 화면 폭이 문서 폭(px)보다 좁으면 문서 전체를 축소해서 보여줌 (좌우 여백 16px)
-// 인쇄할 때는 축소하지 않음 (각 문서의 print:[zoom:1])
+// 화면 폭이 문서 폭(px)보다 좁으면 문서 전체를 축소해서 보여줌 (좌우 여백 16px, 실제 축소는 DocumentPage)
+// 인쇄할 때는 축소하지 않음 (globals.css에서 --document-zoom을 1로 고정)
 export function applyDocumentZoom(width: number) {
   const root = document.documentElement;
   const zoom = Math.min(1, (root.clientWidth - 32) / width);

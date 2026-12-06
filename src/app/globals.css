@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* 이력서·포트폴리오는 인쇄할 때 화면 폭에 맞춘 축소 배율(--document-zoom, 인라인 스타일)을 무시하고 원래 크기로 인쇄 */
+@media print {
+  html {
+    --document-zoom: 1 !important;
+  }
+}
+
 /* .theme-light: 종이처럼 다크 모드에서도 밝게 보여줄 영역 (포트폴리오 슬라이드) */
 :root,
 .theme-light {
