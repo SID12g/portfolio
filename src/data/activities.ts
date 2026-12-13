@@ -11,9 +11,16 @@ export interface ActivityItem {
 export const activities: ActivityItem[] = [
   {
     role: { ko: "Frontend Developer", en: "Frontend Developer" },
+    organization: { ko: "시대생팀", en: "UOSLIFE" },
+    href: "https://uoslife.team",
+    start: "2026-12",
+  },
+  {
+    role: { ko: "Frontend Lead", en: "Frontend Lead" },
     organization: { ko: "Fingoo", en: "Fingoo" },
     href: "https://fingoo.vercel.app",
     start: "2026-05",
+    end: "2027-01",
   },
   {
     role: { ko: "Supporter", en: "Student Ambassador" },
@@ -23,5 +30,6 @@ export const activities: ActivityItem[] = [
     },
     href: "https://bigdatahub.ac.kr",
     start: "2026-04",
+    end: "2027-02",
   },
 ];
