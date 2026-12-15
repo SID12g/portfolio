@@ -14,7 +14,8 @@ export default function ListRow({
   const content = (
     <>
       {/* 줄바꿈 시 줄 간격을 위해 leading 1.4를 주고, 음수 margin으로 한 줄일 때 높이는 leading 1.2와 같게 유지 */}
-      <span className="flex min-w-0 flex-col gap-1.5 text-sm leading-[1.4] *:-my-[0.1em]">
+      {/* 한글이 음절 단위로 끊기지 않도록 어절 단위로 줄바꿈하고, 한 어절이 너비를 넘을 때만 강제로 끊음 */}
+      <span className="flex min-w-0 flex-col gap-1.5 text-sm leading-[1.4] break-keep wrap-anywhere *:-my-[0.1em]">
         <span className="font-medium text-primary">
           {title}
         </span>
