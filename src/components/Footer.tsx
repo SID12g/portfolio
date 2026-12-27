@@ -1,10 +1,10 @@
+import CurrentYear from "@/components/CurrentYear";
 import Divider from "@/components/Divider";
 import FooterIcon, { footerIconLinkClass } from "@/components/FooterIcon";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { localizePath, type Locale } from "@/i18n/config";
 
 export default function Footer({ lang }: { lang: Locale }) {
-  const year = new Date().getFullYear();
   const links = [
     { label: "GitHub", href: "https://github.com/SID12g", icon: "github" },
     {
@@ -25,7 +25,7 @@ export default function Footer({ lang }: { lang: Locale }) {
       <Divider />
       <div className="flex items-center justify-between gap-3 sm:gap-4">
         <p className="text-sm leading-none text-secondary">
-          © {year} sid12g · Sungmin Cho
+          © <CurrentYear buildYear={new Date().getFullYear()} /> sid12g · Sungmin Cho
         </p>
         <div className="flex items-center gap-3 sm:gap-5">
           {links.map((link) => {

@@ -35,6 +35,8 @@ export function formatPeriod(
   lang: Locale,
 ): string {
   const separator = lang === "ko" ? " - " : " – ";
-  const endLabel = end ? formatDate(end, lang) : currentLabel;
+  // 종료 예정일이 아직 지나지 않았으면 진행 중으로 표시 (정적 페이지는 배포 시점 기준)
+  const now = new Date().toISOString().slice(0, end?.length);
+  const endLabel = end && end <= now ? formatDate(end, lang) : currentLabel;
   return `${formatDate(start, lang)}${separator}${endLabel}`;
 }
