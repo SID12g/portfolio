@@ -39,7 +39,7 @@ async function convertImagesToJpeg() {
       context.drawImage(img, 0, 0, canvas.width, canvas.height);
 
       img.removeAttribute("srcset");
-      img.src = canvas.toDataURL("image/jpeg", 0.85);
+      img.src = canvas.toDataURL("image/jpeg", 0.75);
       await img.decode();
     }),
   );
@@ -75,7 +75,19 @@ export async function createPdfResponse({
 
     // 문서 폭보다 넓게 열어 화면 축소(zoom)가 걸리지 않도록 함
     await page.setViewport({ width: 1440, height: 1400 });
-    await page.goto(url.toString(), { waitUntil: "networkidle0" });
+    const response = await page.goto(url.toString(), {
+      waitUntil: "domcontentloaded",
+    });
+    // 오류 페이지가 PDF로 만들어져 CDN에 오래 캐시되지 않도록 함
+    // (404 페이지는 잠시 뒤 홈으로 이동하므로 다른 요청을 기다리기 전에 확인)
+    if (!response?.ok()) {
+      console.error(`PDF 원본 페이지 응답 오류: ${response?.status()} ${url}`);
+      return new Response("Failed to generate PDF", {
+        status: 502,
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+    await page.waitForNetworkIdle();
     // 폰트 로드 후 다시 나눈 페이지가 화면에 반영될 때까지 기다림
     await page.evaluate(() =>
       document.fonts.ready.then(

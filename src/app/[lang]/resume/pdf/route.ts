@@ -16,6 +16,14 @@ export async function GET(
     return new Response("Not Found", { status: 404 });
   }
 
+  // 쿼리스트링을 바꿔 CDN 캐시를 피하면 매번 Chromium이 실행되므로 쿼리 없는 주소로 보냄
+  if (request.nextUrl.search) {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: localizePath(lang, "/resume/pdf") },
+    });
+  }
+
   return createPdfResponse({
     url: new URL(localizePath(lang, "/resume"), request.nextUrl.origin),
     title: getDictionary(lang).resume.title,
