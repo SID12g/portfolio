@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
     const rest = segments.slice(1);
     const url = request.nextUrl.clone();
     url.pathname = rest.length ? `/${rest.join("/")}` : "/";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, 308);
   }
 
   if (segments[0] === "en") {
