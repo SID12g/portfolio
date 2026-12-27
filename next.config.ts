@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
     "/*/resume/pdf": ["./node_modules/@sparticuz/chromium/bin/**/*"],
     "/*/portfolio/pdf": ["./node_modules/@sparticuz/chromium/bin/**/*"],
   },
+  // 오타였던 예전 주소(guage)로 들어온 링크를 새 주소로 연결
+  async redirects() {
+    return [
+      {
+        source: "/projects/ai-usage-guage/:path*",
+        destination: "/projects/ai-usage-gauge/:path*",
+        permanent: true,
+      },
+      {
+        source: "/en/projects/ai-usage-guage/:path*",
+        destination: "/en/projects/ai-usage-gauge/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
