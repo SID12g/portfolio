@@ -26,15 +26,15 @@ That's what got me thinking about building an app in `Swift`, and I thought it w
 
 I thought about what kind of app would work well on the Apple Watch, and decided to build a meal menu lookup app, since it was one of the apps I used most often on a daily basis at the time.
 
-Korea Digital Media High School had a service for checking the school meal menu called [DIMIGO Meal](https://github.com/dimigomeal), available as a [website](https://xn--299a1v27nvthhjj.com) and an [iOS app](https://github.com/dimigomeal/ios).
+Korea Digital Media High School had a service for checking the school meal menu called [DIMIGO Meal](https://github.com/dimigomeal), available as a website and an [iOS app](https://github.com/dimigomeal/ios).
 
 I figured that offering it as an Apple Watch app too would make it more useful — especially since a lot of students at my school wore Apple Watches — and would make things more convenient for students, so I built it.
 
 ### 2. System Architecture
 
-To fetch the meal data that mattered most for this project, I used the [DIMIGO Meal API](https://api.xn--299a1v27nvthhjj.com/) provided by [DIMIGO Meal](https://github.com/dimigomeal).
+To fetch the meal data that mattered most for this project, I used the DIMIGO Meal API provided by [DIMIGO Meal](https://github.com/dimigomeal).
 
-Sending a request in the form [https://api.디미고급식.com/meal/YYYY-MM-DD](https://api.xn--299a1v27nvthhjj.com/meal/2025-04-15) returns a response like the following:
+Sending a request in the form `https://api.디미고급식.com/meal/YYYY-MM-DD` returns a response like the following:
 
 ```json
 {

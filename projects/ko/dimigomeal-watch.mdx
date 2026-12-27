@@ -26,15 +26,15 @@ assetAlts:
 
 어떤 앱이 Apple Watch에서 구동되면 좋을지에 대해 고민했고, 개발 당시 하루에 높은 빈도로 사용했던 앱 중 하나인 급식 메뉴 조회 앱을 개발하기로 결정하였습니다.
 
-한국디지털미디어고등학교에는 급식 메뉴를 조회할 수 있는 서비스인 [디미고 급식](https://github.com/dimigomeal)이 [웹](https://xn--299a1v27nvthhjj.com)과 [iOS 앱](https://github.com/dimigomeal/ios)의 형태로 제공되고 있었습니다.
+한국디지털미디어고등학교에는 급식 메뉴를 조회할 수 있는 서비스인 [디미고 급식](https://github.com/dimigomeal)이 웹과 [iOS 앱](https://github.com/dimigomeal/ios)의 형태로 제공되고 있었습니다.
 
 이를 Apple Watch 용 앱으로도 제공한다면, Apple Watch를 착용하고 있는 학생이 많은 본교 특성 상 Apple Watch의 활용도가 및 학생들의 편의가 높아질 것이라고 생각하여 개발하였습니다.
 
 ### 2. 시스템 구성
 
-프로젝트에서 가장 중요한 급식 내용을 가져오기 위해 [디미고 급식](https://github.com/dimigomeal)에서 제공하고 있는 [디미고 급식 API](https://api.xn--299a1v27nvthhjj.com/)를 사용하였습니다.
+프로젝트에서 가장 중요한 급식 내용을 가져오기 위해 [디미고 급식](https://github.com/dimigomeal)에서 제공하고 있는 디미고 급식 API를 사용하였습니다.
 
-[https://api.디미고급식.com/meal/YYYY-MM-DD](https://api.xn--299a1v27nvthhjj.com/meal/2025-04-15) 형식으로 요청을 보냈을 때, 아래와 같은 값이 반환됩니다.
+`https://api.디미고급식.com/meal/YYYY-MM-DD` 형식으로 요청을 보냈을 때, 아래와 같은 값이 반환됩니다.
 
 ```json
 {
