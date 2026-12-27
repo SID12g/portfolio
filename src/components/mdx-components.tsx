@@ -3,8 +3,13 @@ import { MediaGallery } from "./MediaPreview";
 import type { Locale } from "@/i18n/config";
 import { getAssetType } from "@/utils/media";
 
-function toGalleryItem(src: string) {
-  return { src, name: src.split("/").pop() ?? src, type: getAssetType(src) };
+function toGalleryItem(src: string, alt?: string) {
+  return {
+    src,
+    name: src.split("/").pop() ?? src,
+    type: getAssetType(src),
+    alt,
+  };
 }
 
 function CustomParagraph({
@@ -28,9 +33,12 @@ function CustomParagraph({
 
   // 이미지만 있는 문단은 <p> 대신 갤러리로 렌더링
   if (allMedia) {
-    const items = nonWhitespace.map((child) =>
-      toGalleryItem((child as React.ReactElement<{ src: string }>).props.src),
-    );
+    const items = nonWhitespace.map((child) => {
+      const { src, alt } = (
+        child as React.ReactElement<{ src: string; alt?: string }>
+      ).props;
+      return toGalleryItem(src, alt);
+    });
     return <MediaGallery items={items} lang={lang} className="mb-5" />;
   }
 
@@ -45,10 +53,10 @@ export function getMdxComponents(
     p: ({ children }: { children: React.ReactNode }) => (
       <CustomParagraph lang={lang}>{children}</CustomParagraph>
     ),
-    img: ({ src }: { src?: string }) =>
+    img: ({ src, alt }: { src?: string; alt?: string }) =>
       src ? (
         <MediaGallery
-          items={[toGalleryItem(src)]}
+          items={[toGalleryItem(src, alt)]}
           lang={lang}
           className="mb-5"
         />

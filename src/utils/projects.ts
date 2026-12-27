@@ -8,9 +8,14 @@ export interface ProjectAsset {
   name: string;
   url: string;
   type: AssetType;
+  /** 이미지·영상의 대체 텍스트 */
+  alt?: string;
 }
 
-export function getProjectAssets(slug: string): ProjectAsset[] {
+export function getProjectAssets(
+  slug: string,
+  alts: Record<string, string> = {},
+): ProjectAsset[] {
   const assetsDir = path.join(process.cwd(), "public", "projects", slug, "assets");
   if (!fs.existsSync(assetsDir)) return [];
 
@@ -34,6 +39,7 @@ export function getProjectAssets(slug: string): ProjectAsset[] {
           name: file,
           url: `/projects/${slug}/assets/${file}`,
           type: getAssetType(file),
+          alt: alts[file],
         },
       ];
     });
@@ -68,6 +74,8 @@ interface ProjectMeta {
   highlights?: string[];
   // 있으면 포트폴리오의 대표 프로젝트로, 없으면 "그 외 프로젝트" 목록에 표시
   portfolio?: ProjectPortfolio;
+  // 자료(assets 폴더) 이미지·영상의 대체 텍스트 (파일 이름: 설명)
+  assetAlts?: Record<string, string>;
 }
 
 export interface Project {

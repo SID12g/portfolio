@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight16Icon, FileIcon } from "@/components/icons";
 import type { AssetType } from "@/utils/media";
@@ -12,6 +12,8 @@ export interface GalleryItem {
   src: string;
   name: string;
   type: AssetType;
+  /** 대체 텍스트 (없으면 파일 이름) */
+  alt?: string;
 }
 
 const iconProps = {
@@ -165,12 +167,12 @@ export function MediaGallery({
               onClick={() => isPreviewable(item) && open(item)}
               data-cursor="lift"
               className={tileClass}
-              aria-label={item.name}
+              aria-label={item.alt || item.name}
             >
               {item.type === "image" && (
                 <Image
                   src={item.src}
-                  alt={item.name}
+                  alt=""
                   fill
                   sizes="(min-width: 640px) 240px, 50vw"
                   className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
@@ -239,6 +241,7 @@ function Lightbox({
 }) {
   const dict = getDictionary(lang).mediaPreview;
   const current = items[index];
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [copiedSrc, setCopiedSrc] = useState<string | null>(null);
   const copied = copiedSrc === current.src;
   const hasPrev = index > 0;
@@ -262,6 +265,25 @@ function Lightbox({
     };
   }, []);
 
+  // 열려 있는 동안 뒤쪽 페이지로 포커스가 가지 않게 하고, 닫으면 열었던 자리로 포커스를 돌려줌
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const opener = document.activeElement;
+    const background = Array.from(document.body.children).filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement && el !== dialog && !el.inert,
+    );
+    background.forEach((el) => (el.inert = true));
+    dialog.focus({ preventScroll: true });
+
+    return () => {
+      background.forEach((el) => (el.inert = false));
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
   const absoluteUrl = (src: string) =>
     src.startsWith("http") ? src : window.location.origin + src;
 
@@ -282,8 +304,10 @@ function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={current.name}
-      className="fixed inset-0 z-[100] flex flex-col bg-[#0d0d0d] p-4 sm:p-6"
+      aria-label={current.alt || current.name}
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-[100] flex flex-col bg-[#0d0d0d] p-4 outline-none sm:p-6"
       onClick={onClose}
     >
       <div
@@ -365,7 +389,7 @@ function Lightbox({
             <Image
               key={current.src}
               src={current.src}
-              alt={current.name}
+              alt={current.alt || current.name}
               width={2400}
               height={2400}
               sizes="100vw"
@@ -377,6 +401,7 @@ function Lightbox({
             <video
               key={current.src}
               src={current.src}
+              aria-label={current.alt || current.name}
               controls
               autoPlay
               playsInline

@@ -45,7 +45,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const { meta, content } = project;
-  const assets = getProjectAssets(slug);
+  const assets = getProjectAssets(slug, meta.assetAlts);
   const dict = getDictionary(lang).projectsPage;
   const stacks = meta.stacks
     ? meta.stacks.split(",").map((stack) => stack.trim())
@@ -155,6 +155,7 @@ export default async function ProjectPage({
               src: a.url,
               name: a.name,
               type: a.type,
+              alt: a.alt,
             }))}
           />
         </Section>
