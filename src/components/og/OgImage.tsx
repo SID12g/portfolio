@@ -18,7 +18,7 @@ const colors = {
   background: "#f7f7f7",
   primary: "#161616",
   secondary: "#555555",
-  tertiary: "#8b8b8b",
+  tertiary: "#6b6b6b",
   line: "rgba(22, 22, 22, 0.1)",
   surface: "rgba(22, 22, 22, 0.04)",
 };

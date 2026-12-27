@@ -13,7 +13,7 @@
   --color-background: #f7f7f7;
   --color-primary: #161616;
   --color-secondary: #555555;
-  --color-tertiary: #8b8b8b;
+  --color-tertiary: #6b6b6b;
   --color-line: rgb(22 22 22 / 0.1);
   --color-surface: rgb(22 22 22 / 0.04);
   --color-surface-strong: rgb(22 22 22 / 0.08);
@@ -33,7 +33,7 @@
     --color-background: #111111;
     --color-primary: #ededed;
     --color-secondary: #a3a3a3;
-    --color-tertiary: #7a7a7a;
+    --color-tertiary: #8a8a8a;
     --color-line: rgb(237 237 237 / 0.1);
     --color-surface: rgb(237 237 237 / 0.05);
     --color-surface-strong: rgb(237 237 237 / 0.1);
