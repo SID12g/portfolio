@@ -3,9 +3,14 @@ export interface StackCategory {
   items: string[];
 }
 
+// 표기 기준은 README의 "스택 표기 기준" 참고
 export const stacks: StackCategory[] = [
   {
-    label: "Development",
+    label: "Language",
+    items: ["TypeScript", "JavaScript", "Python"],
+  },
+  {
+    label: "Frontend",
     items: [
       "React",
       "Next.js",
@@ -13,16 +18,18 @@ export const stacks: StackCategory[] = [
       "Expo",
       "Tailwind CSS",
       "TanStack Query",
-      "Vite",
-      "pnpm",
     ],
   },
   {
-    label: "Data & Infra",
-    items: ["PostgreSQL", "MongoDB", "Vercel", "Cloudflare"],
+    label: "Server",
+    items: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"],
   },
   {
-    label: "Work",
-    items: ["Git", "GitHub Actions", "Figma", "Notion", "Claude Code", "Codex"],
+    label: "Infra",
+    items: ["Vercel", "Cloudflare", "GitHub Actions"],
+  },
+  {
+    label: "Tools",
+    items: ["Git", "pnpm", "Vite", "Figma", "Notion", "Claude Code", "Codex"],
   },
 ];

@@ -16,7 +16,7 @@ export default function Stacks({
 
   return (
     <Section id="stack" title={dict.sections.stack}>
-      <div className="flex flex-col gap-7">
+      <div className={`flex flex-col ${row ? "gap-4" : "gap-7"}`}>
         {stacks.map((category) => (
           <div
             key={category.label}
@@ -29,7 +29,7 @@ export default function Stacks({
             >
               {category.label}
             </p>
-            <ul className="flex flex-1 flex-wrap items-center gap-x-2 gap-y-2.5">
+            <ul className={`flex flex-1 flex-wrap items-center gap-x-2 ${row ? "gap-y-2" : "gap-y-2.5"}`}>
               {category.items.map((item) => (
                 <li key={item} className="flex">
                   <Chip>{item}</Chip>
