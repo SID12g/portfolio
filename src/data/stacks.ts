@@ -3,7 +3,6 @@ export interface StackCategory {
   items: string[];
 }
 
-// 표기 기준은 README의 "스택 표기 기준" 참고
 export const stacks: StackCategory[] = [
   {
     label: "Language",
