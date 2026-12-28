@@ -22,3 +22,21 @@
 ```bash
 pnpm dev
 ```
+
+## 스택 표기 기준
+
+### 프로젝트 (`projects/{ko,en}/*.mdx`의 `stacks`)
+
+- 제품의 동작을 이루는 핵심 기술만 최대 6개까지 적습니다.
+- 프레임워크 → 언어 → 라이브러리 → DB·BaaS → 외부 API·하드웨어 순으로 적습니다.
+- 언어는 프레임워크로 드러나지 않을 때만 적습니다. (프레임워크가 없는 프로젝트, 또는 프레임워크와 별개로 다른 언어를 쓴 부분)
+- 빌드·테스트·배포 도구와 패키지 매니저(Vite, Webpack, Jest, GitHub Actions, npm 등)는 적지 않고 본문에서 설명합니다.
+- 상위 프레임워크에 포함된 기술은 적지 않습니다. (Next.js나 React Native를 적으면 React는 생략)
+- 이름은 공식 표기를 따르되(NativeWind, TanStack Query) `.js`가 붙는 이름은 점을 넣어 통일하고(Next.js, Nest.js), 한국어와 영어 파일의 값을 같게 유지합니다.
+
+### 프로필 (`src/data/stacks.ts`)
+
+- Language, Frontend, Server, Infra, Tools로 나눕니다.
+- 언어·프레임워크·DB는 두 개 이상의 프로젝트에서 실제로 사용한 것만 적습니다.
+- 프로젝트 스택에서 제외하는 빌드·배포·협업 도구는 Infra와 Tools에 적습니다.
+- 외부 API는 적지 않습니다.
