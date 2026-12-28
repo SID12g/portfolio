@@ -157,6 +157,7 @@ export const dictionaries = {
       metaDescription: (count: number) =>
         `프로덕트 엔지니어 조성민이 만든 프로젝트 ${count}개를 소개합니다.`,
       title: "프로젝트",
+      summary: "기획부터 디자인, 개발까지 직접 만든 것들입니다.",
       all: "전체",
       assets: "자료",
       team: "팀",
@@ -315,6 +316,7 @@ export const dictionaries = {
       metaDescription: (count: number) =>
         `${count} projects built by Sungmin Cho, a product engineer.`,
       title: "Projects",
+      summary: "Things I've built, from planning and design to development.",
       all: "All",
       assets: "Assets",
       team: "Team",

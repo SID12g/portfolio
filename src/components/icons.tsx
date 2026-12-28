@@ -23,10 +23,6 @@ export const ArrowUpRight16Icon = ({ className }: IconProps) => (
   <Icon src="/icons/arrow-up-right-16.svg" className={className} />
 );
 
-export const ArrowLeftIcon = ({ className }: IconProps) => (
-  <Icon src="/icons/arrow-left.svg" className={className} />
-);
-
 export const FileIcon = ({ className }: IconProps) => (
   <Icon src="/icons/file.svg" className={className} />
 );

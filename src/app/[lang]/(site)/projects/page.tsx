@@ -39,13 +39,14 @@ export default async function ProjectsPage({
   const listProps = { lang, projects, allLabel: dict.all };
 
   return (
-    <div className="flex flex-col gap-15">
-      <div className="flex flex-col gap-3">
-        <h1 className="font-mono text-lg leading-[1.2] font-semibold text-primary">
-          Projects
+    <div className="flex flex-col gap-10">
+      {/* 상세 페이지 제목과 같은 모양 (개수는 "전체" 태그에 나오므로 적지 않음) */}
+      <div className="flex flex-col items-center gap-2 text-center break-keep">
+        <h1 className="text-2xl leading-[1.4] font-semibold tracking-[-0.03em] text-primary sm:text-[1.75rem]">
+          {dict.title}
         </h1>
-        <p className="font-mono text-sm leading-[1.2] font-medium text-secondary">
-          {projects.length} projects
+        <p className="text-sm leading-[1.5] text-balance text-secondary">
+          {dict.summary}
         </p>
       </div>
       <Suspense fallback={<ProjectListFallback {...listProps} />}>

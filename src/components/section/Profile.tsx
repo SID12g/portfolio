@@ -1,13 +1,11 @@
 export default function Profile() {
   return (
-    <div className="flex w-full flex-col gap-3">
-      <h1 className="flex flex-wrap gap-x-2 text-lg leading-[1.2] text-primary">
-        <span className="font-mono font-semibold">Sungmin Cho</span>
-        <span className="font-medium">(조성민)</span>
+    // 프로젝트 목록·상세 페이지의 제목과 같은 모양
+    <div className="flex w-full flex-col items-center gap-2 text-center break-keep">
+      <h1 className="text-2xl leading-[1.4] font-semibold tracking-[-0.03em] text-balance text-primary sm:text-[1.75rem]">
+        Sungmin Cho (조성민)
       </h1>
-      <p className="font-mono text-sm leading-[1.2] font-medium text-secondary">
-        Product Engineer
-      </p>
+      <p className="text-sm leading-[1.5] text-secondary">Product Engineer</p>
     </div>
   );
 }
