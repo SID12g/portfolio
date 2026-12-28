@@ -39,7 +39,7 @@ export default async function ProjectsPage({
   const listProps = { lang, projects, allLabel: dict.all };
 
   return (
-    <div className="flex flex-col gap-[60px]">
+    <div className="flex flex-col gap-15">
       <div className="flex flex-col gap-3">
         <h1 className="font-mono text-lg leading-[1.2] font-semibold text-primary">
           Projects

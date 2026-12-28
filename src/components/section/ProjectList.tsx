@@ -129,7 +129,7 @@ function ProjectListView({
                 src={project.preview}
                 alt=""
                 fill
-                sizes="(min-width: 640px) 290px, 100vw"
+                sizes="(min-width: 640px) 320px, 100vw"
                 className="object-cover mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03] dark:mix-blend-normal"
               />
             </div>
@@ -262,11 +262,11 @@ function DragScroller({
 
   const mask =
     edges.start && edges.end
-      ? "[mask-image:linear-gradient(to_right,transparent,black_32px,black_calc(100%-32px),transparent)]"
+      ? "[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]"
       : edges.start
-        ? "[mask-image:linear-gradient(to_right,transparent,black_32px)]"
+        ? "[mask-image:linear-gradient(to_right,transparent,black_2rem)]"
         : edges.end
-          ? "[mask-image:linear-gradient(to_left,transparent,black_32px)]"
+          ? "[mask-image:linear-gradient(to_left,transparent,black_2rem)]"
           : "";
 
   return (

@@ -26,7 +26,7 @@ export default async function Home({
   const lang = (await params).lang as Locale;
 
   return (
-    <div className="flex flex-col gap-[60px]">
+    <div className="flex flex-col gap-15">
       <Profile />
       <Intro lang={lang} />
       <Education lang={lang} />

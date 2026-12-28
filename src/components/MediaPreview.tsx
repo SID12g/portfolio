@@ -65,13 +65,13 @@ const CloseIcon = () => (
 );
 
 const PlayIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+  <svg className="size-4.5" viewBox="0 0 24 24" fill="currentColor">
     <polygon points="6 3 20 12 6 21 6 3" />
   </svg>
 );
 
 const LinkIcon = () => (
-  <svg {...iconProps} width={18} height={18} strokeWidth={1.75}>
+  <svg {...iconProps} className="size-4.5" strokeWidth={1.75}>
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
   </svg>
@@ -112,7 +112,7 @@ function DocumentTile({
     <span className="flex size-full flex-col justify-between p-4">
       <span className="flex items-start justify-between text-secondary">
         {item.type === "pdf" ? (
-          <FileIcon className="size-[18px]" />
+          <FileIcon className="size-4.5" />
         ) : (
           <LinkIcon />
         )}

@@ -17,10 +17,11 @@ export default function DocumentToolbar({
   const dict = getDictionary(lang).document;
 
   return (
-    <nav className="sticky top-0 z-10 bg-background/85 backdrop-blur-md print:hidden">
+    <nav className="document-toolbar sticky top-0 z-10 bg-background/85 backdrop-blur-md print:hidden">
       <div
         className="mx-auto flex items-center justify-between gap-4 px-4 py-3"
-        style={{ maxWidth: width + 32 }}
+        // 좌우 여백(px-4 두 개)만큼 더함
+        style={{ maxWidth: `calc(${width}px + var(--spacing) * 8)` }}
       >
         {/* 전체 새로고침으로 이동해 문서 전용 인쇄 설정(@page)이 다른 페이지에 남지 않도록 함 */}
         <a

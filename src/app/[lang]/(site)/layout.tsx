@@ -16,9 +16,9 @@ export default async function SiteLayout({
     <>
       <Cursor />
       {/* 헤더 위 여백만큼 스크롤하면 헤더가 상단에 붙음 (헤더 자체 여백 16px 포함해 처음 위치는 기존과 같음) */}
-      <div className="flex min-h-screen flex-col pt-6 sm:pt-10">
+      <div className="site-page flex min-h-screen flex-col pt-6 sm:pt-10">
         <Header lang={lang} />
-        <div className="mx-auto flex w-full max-w-[648px] flex-1 flex-col gap-[60px] px-6 pt-11 pb-14">
+        <div className="mx-auto flex w-full max-w-[40.5rem] flex-1 flex-col gap-15 px-6 pt-11 pb-14">
           <main className="flex-1">{children}</main>
           <Footer lang={lang} />
         </div>

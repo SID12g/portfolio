@@ -58,7 +58,7 @@ export default async function ProjectPage({
   ];
 
   return (
-    <div className="flex flex-col gap-[60px]">
+    <div className="flex flex-col gap-15">
       <div className="flex flex-col gap-8">
         <Link
           href={localizePath(lang, "/projects")}
@@ -74,7 +74,7 @@ export default async function ProjectPage({
             alt={`${meta.title} thumbnail`}
             width={1200}
             height={675}
-            sizes="(min-width: 648px) 600px, 100vw"
+            sizes="(min-width: 768px) 660px, 100vw"
             className="size-full object-cover"
             preload
           />

@@ -7,6 +7,23 @@
   }
 }
 
+/* 일반 페이지는 데스크톱에서 비율을 유지한 채 전체를 110%로 표시 (이력서·포트폴리오는 제외)
+   CSS zoom은 Safari에서 rem 간격을 확대하지 않으므로 기준 글자 크기를 키움
+   → 함께 커져야 하는 크기는 px 대신 rem으로 지정해야 함 */
+@media (min-width: 768px) {
+  html:has(.site-page) {
+    font-size: 110%;
+  }
+
+  /* 이력서·포트폴리오는 문서 크기가 바뀌지 않도록 상단 메뉴만 같은 비율(110%)로 키움 */
+  .document-toolbar {
+    --spacing: 0.275rem;
+    --text-xs: 0.825rem;
+    --text-sm: 0.9625rem;
+    --radius-lg: 0.55rem;
+  }
+}
+
 /* .theme-light: 종이처럼 다크 모드에서도 밝게 보여줄 영역 (포트폴리오 슬라이드) */
 :root,
 .theme-light {
@@ -74,7 +91,7 @@ html {
   background: var(--color-background);
   color: var(--color-primary);
   /* 상단 고정 헤더에 가려지지 않도록 (모바일에서 헤더가 두 줄이 되는 경우 포함) */
-  scroll-padding-top: 96px;
+  scroll-padding-top: 6rem;
   font-family:
     var(--font-pretendard), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -254,7 +271,7 @@ html[data-custom-cursor] * {
   text-decoration: underline;
   text-decoration-color: var(--color-line);
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25rem;
   transition: text-decoration-color 150ms;
 }
 
@@ -266,7 +283,7 @@ html[data-custom-cursor] * {
   margin: 0 0 1.25rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: var(--color-surface);
 }
 
@@ -298,7 +315,7 @@ html[data-custom-cursor] * {
 
 .prose-custom code {
   padding: 0.15em 0.4em;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   background: var(--color-surface-strong);
   font-family:
     var(--font-jetbrains-mono), var(--font-pretendard), ui-monospace,
@@ -313,7 +330,7 @@ html[data-custom-cursor] * {
   padding: 1rem 1.25rem;
   overflow-x: auto;
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: var(--color-surface);
   font-size: 0.8125rem;
   line-height: 1.7;
@@ -330,7 +347,7 @@ html[data-custom-cursor] * {
   margin: 0 0 1.25rem;
   overflow-x: auto;
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: 0.5rem;
 }
 
 .prose-custom table {
@@ -376,7 +393,7 @@ html[data-custom-cursor] * {
   aspect-ratio: 16 / 9;
   margin: 0 0 1rem;
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: 0.5rem;
 }
 
 .prose-custom hr {

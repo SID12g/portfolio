@@ -25,7 +25,7 @@ export default function Stacks({
             }
           >
             <p
-              className={`shrink-0 text-sm leading-none text-secondary ${row ? "w-[100px]" : "sm:w-[100px]"}`}
+              className={`shrink-0 text-sm leading-none text-secondary ${row ? "w-25" : "sm:w-25"}`}
             >
               {category.label}
             </p>
