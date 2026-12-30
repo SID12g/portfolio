@@ -20,7 +20,7 @@ export const stacks: StackCategory[] = [
     ],
   },
   {
-    label: "Server",
+    label: "Database",
     items: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"],
   },
   {
